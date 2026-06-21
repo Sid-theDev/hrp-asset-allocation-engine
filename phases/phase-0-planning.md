@@ -51,20 +51,18 @@ VNQ, DBC, GLD (real assets). Window ~2007→present.
 
 ---
 
-## 3. Open decisions (resolve before they touch code)
+## 3. Open decisions
 
-### 3.1 "ML-Weighted" method — UNRESOLVED
-Floated as a possible extra contestant ("Shootout — HRP vs MVO vs ML-Weighted"). Not yet
-defined. Must be pinned down before inclusion, because the versions differ wildly:
-- **Version A — ML forecasts returns → MVO.** Reintroduces the exact input the thesis indicts.
-  Only defensible if framed as a *deliberate test*: "Can modern ML rescue MVO's worst input?
-  Spoiler: out-of-sample, mostly not." Plays to AI background. Big scope add.
-- **Version B — ML for covariance** (learned shrinkage/denoising). Thesis-coherent, less flashy.
-- **Version C — ML outputs weights directly.** Vague, overfit-prone, easy to shred. Avoid.
+### 3.1 "ML-Weighted" method — RESOLVED: CUT
+Previously floated as a possible extra contestant. **Decision: cut, permanently, not parked.**
+The thesis is sharper without it — bolting ML on reads as a gimmick and reintroduces the exact
+return-forecast input the project indicts. The 6 contestants below are the full field.
 
-**Status:** decide A / B / cut. Default if unsure: **cut for v1**, keep the project focused;
-add as a Phase-7 extension only if the core lands cleanly. A half-defined ML method bolted on
-reads as a gimmick, not a strength.
+### 3.2 Data sourcing — RESOLVED: real data, both universes
+See `phase-1-planning.md` for the full decision and interview defense. Summary: both universes
+use real market data (daily adjusted close → log returns). The stress universe uses point-in-time
+reconstructed S&P 500 membership with delisting-aware prices; any coverage gap is measured and
+disclosed, not hidden.
 
 ---
 
