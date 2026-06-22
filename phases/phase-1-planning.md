@@ -78,6 +78,8 @@ Linear numbering. Phases 2–4 are plumbing; the research payoff is 5–6.
   *Done when:* HRP (distance → clustering → quasi-diagonalization → recursive bisection) and the
   5 contestants (1/N, inverse-vol, min-variance, risk parity, MVO) all live behind one
   `weights = method(returns_window)` interface, unit-checked (weights sum to 1, sane on toy data).
+  **Covariance estimator must be pluggable** (sample / Ledoit-Wolf at minimum) so Phase 6's
+  denoising comparison is a config swap, not a rewrite.
 
 - **Phase 4 — Backtest harness.**
   *Done when:* rolling walk-forward runs any method over either universe — trailing-window
@@ -101,19 +103,41 @@ Linear numbering. Phases 2–4 are plumbing; the research payoff is 5–6.
 
 ---
 
-## 3. Weekend schedule (target)
+## 3. Pre-build gate (do this before Saturday)
 
-- **Sat AM:** Phase 2 (data layer, both universes).
+**Universe 2 data source — must be decided before Phase 2 begins.**
+yfinance gives prices for active tickers but does not carry historical index membership or
+delisting-aware prices reliably. Getting Universe 2 right requires a source that covers both.
+Options, in order of preference:
+
+| Source | Membership | Delisted prices | Cost |
+|---|---|---|---|
+| CRSP / Compustat | Full point-in-time | Yes | Paid (academic access often free) |
+| Tiingo | Partial (via API) | Yes | Free tier available |
+| Sharadar (via Nasdaq Data Link) | Yes | Yes | Low cost |
+| Manual reconstruct (Wikipedia + yfinance) | Approximate | Partial | Free but slow |
+
+**Decision required:** pick a source, verify it covers delisted tickers, confirm you can pull
+~100+ names for the 2007→present window. One hour of research here saves three hours on
+Saturday. Log the decision in Phase 2's file when made.
+
+---
+
+## 4. Weekend schedule (target)
+
+- **Sat AM:** Phase 2 (data layer — Universe 1 first, Universe 2 after source is confirmed).
 - **Sat PM:** Phase 3 (engine + benchmarks).
 - **Sun AM:** Phase 4 (backtest) + Phase 5 (evaluation).
 - **Sun PM:** Phase 6 (thesis experiments) + Phase 7 (writeup).
+- **Note on section numbering:** the pre-build gate above shifted sections. Cross-phase guardrails
+  are in §5 below.
 
 If time slips: ship Phases 2–5 on Universe 1 first (a complete, honest study), then Universe 2 /
 Phase 6 as the headline. A finished benign-regime study beats a half-finished stress test.
 
 ---
 
-## 4. Cross-cutting guardrails (apply to every phase)
+## 5. Cross-cutting guardrails (apply to every phase)
 
 - **No lookahead** — estimate only on trailing data at each rebalance. The cardinal sin.
 - **Net of costs** — always report after transaction costs; flag any gross-only number.
